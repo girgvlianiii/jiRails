@@ -1,0 +1,68 @@
+<header class="header">
+  <div class="header__container">
+    <!-- Logo -->
+    <a routerLink="/" class="header__logo" (click)="closeMenu()">
+      <span class="header__logo-icon">
+        <i class="fa-solid fa-train"></i>
+      </span>
+
+      <span class="header__logo-text"> ji<span>Rails</span> </span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="header__nav">
+      <a routerLink="/trains" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Explore
+      </a>
+
+      <a routerLink="/about" routerLinkActive="active"> About </a>
+    </nav>
+
+    <!-- Desktop actions -->
+    <div class="header__actions">
+      <a routerLink="/login" class="header__login"> Sign in </a>
+
+      <a routerLink="/register" class="header__register">
+        Get started
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <button
+      class="header__menu-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Toggle navigation"
+      aria-controls="mobile-navigation"
+      type="button"
+    >
+      <i [class]="isMenuOpen() ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+    </button>
+  </div>
+
+  <!-- Mobile navigation -->
+  <div id="mobile-navigation" class="header__mobile" [class.open]="isMenuOpen()">
+    <nav class="header__mobile-nav">
+      <a routerLink="/trains" routerLinkActive="active" (click)="closeMenu()">
+        <i class="fa-solid fa-compass"></i>
+        Explore
+      </a>
+
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">
+        <i class="fa-solid fa-circle-info"></i>
+        About
+      </a>
+
+      <a routerLink="/login" (click)="closeMenu()">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        Sign in
+      </a>
+
+      <a routerLink="/register" class="header__mobile-register" (click)="closeMenu()">
+        Create account
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </nav>
+  </div>
+</header>

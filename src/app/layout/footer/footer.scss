@@ -1,0 +1,246 @@
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: #020B0A;
+  border-top: 1px solid rgba(0, 229, 160, 0.12);
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 650px;
+    height: 350px;
+    right: -180px;
+    bottom: -180px;
+    background: radial-gradient(
+      ellipse,
+      rgba(0, 229, 160, 0.12),
+      rgba(0, 207, 193, 0.04) 45%,
+      transparent 70%
+    );
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  &__container {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 85px 6% 25px;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding-bottom: 100px;
+  }
+
+  &__brand {
+    p {
+      margin-top: 22px;
+      color: rgba(221, 251, 240, 0.45);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--color-mist);
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    text-decoration: none;
+
+    span {
+      color: var(--color-emerald);
+    }
+
+    i {
+      margin-top: 7px;
+      color: var(--color-emerald);
+      font-size: 11px;
+    }
+  }
+
+  &__columns {
+    display: flex;
+    gap: clamp(45px, 7vw, 110px);
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+
+    a {
+      color: rgba(221, 251, 240, 0.55);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.25s ease;
+
+      i {
+        margin-left: 4px;
+        font-size: 9px;
+      }
+
+      &:hover {
+        color: var(--color-emerald);
+      }
+    }
+  }
+
+  &__label {
+    margin-bottom: 8px;
+    color: rgba(221, 251, 240, 0.35);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  // Oversized statement
+  &__statement {
+    position: relative;
+    padding: 45px 0 65px;
+    border-top: 1px solid rgba(221, 251, 240, 0.1);
+
+    > span {
+      color: rgba(221, 251, 240, 0.45);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 5px;
+    }
+
+    h2 {
+      margin: 12px 0 0;
+      font-family: var(--font-heading);
+      font-size: clamp(65px, 12vw, 160px);
+      font-weight: 700;
+      letter-spacing: -0.09em;
+      line-height: 0.9;
+      color: var(--color-mist);
+
+      span {
+        color: var(--color-emerald);
+      }
+    }
+  }
+
+  &__decoration {
+    position: absolute;
+    right: 3%;
+    bottom: 45px;
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(0, 229, 160, 0.25);
+    border-radius: 50%;
+    color: var(--color-emerald);
+    font-size: 24px;
+    box-shadow: var(--glow-emerald);
+    transform: rotate(-15deg);
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 23px;
+    border-top: 1px solid rgba(221, 251, 240, 0.1);
+    color: rgba(221, 251, 240, 0.35);
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  &__made {
+    i {
+      margin-left: 5px;
+      color: var(--color-emerald);
+    }
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-mist);
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    i {
+      color: var(--color-emerald);
+    }
+
+    &:hover {
+      color: var(--color-emerald);
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 800px) {
+  .footer {
+    &__top {
+      flex-direction: column;
+      gap: 55px;
+      padding-bottom: 70px;
+    }
+
+    &__columns {
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    &__decoration {
+      width: 52px;
+      height: 52px;
+      font-size: 19px;
+    }
+  }
+}
+
+@media (max-width: 550px) {
+  .footer {
+    &__container {
+      padding: 60px 6% 22px;
+    }
+
+    &__columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 40px;
+    }
+
+    &__statement {
+      padding: 40px 0 55px;
+
+      h2 {
+        font-size: clamp(55px, 14vw, 85px);
+      }
+    }
+
+    &__decoration {
+      right: 0;
+      bottom: 15px;
+      width: 42px;
+      height: 42px;
+      font-size: 16px;
+    }
+
+    &__bottom {
+      flex-wrap: wrap;
+      font-size: 9px;
+    }
+
+    &__made {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+// ========= REGISTER =========
+
+export interface RegisterRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+}
+
+export interface RegisterResponse {
+  data: string;
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}
+
+// ======== VERIFY EMAIL ========
+
+export interface VerifyEmailRequest {
+  email: string;
+  code: string;
+}
+
+export interface VerifyEmailResponse {
+  data: {
+    accessToken: string;
+    refreshToken: string;
+  };
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}
+
+// ======= LOGIN ========
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  data: {
+    accessToken: string;
+    refreshToken: string;
+  };
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}
+
+// ========= FORGOT PASSWORD ========
+
+
+export interface ForgotPasswordResponse {
+  data: string;
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}
+
+// ========= RESEND EMAIL =========
+
+
+
+export interface ResendEmailResponse {
+  data: number;
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}

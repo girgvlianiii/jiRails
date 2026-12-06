@@ -13,6 +13,9 @@ export const routes: Routes = [
         path: 'login',
         loadComponent: () => import('./pages/auth/login/login').then((m) => m.Login),
       },
+      {
+        path: 'verify-email', loadComponent: () => import('./pages/auth/verify-email/verify-email').then((p) => p.VerifyEmail)
+      }
     ],
   },
 

@@ -1,1 +1,150 @@
-<p>register works!</p>
+
+<section class="register">
+  <div class="register__form-side">
+    <div class="register__container">
+
+      <a routerLink="/" class="register__logo">
+        ji<span>Rails</span>
+      </a>
+
+      <div class="register__heading">
+        <h1>Create your account</h1>
+        <p>Start your next journey with jiRails.</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <!-- First name -->
+        <div class="register__field">
+          <label for="firstName">First name</label>
+
+          <input
+            id="firstName"
+            type="text"
+            formControlName="firstName"
+            placeholder="Enter your first name"
+          />
+
+          @if (
+            registerForm.controls.firstName.touched &&
+            registerForm.controls.firstName.errors
+          ) {
+            <span class="register__field-error">
+              @if (registerForm.controls.firstName.hasError('required')) {
+                First name is required.
+              } @else if (registerForm.controls.firstName.hasError('minlength')) {
+                First name must contain at least 2 characters.
+              }
+            </span>
+          }
+        </div>
+
+        <!-- Last name -->
+        <div class="register__field">
+          <label for="lastName">Last name</label>
+
+          <input
+            id="lastName"
+            type="text"
+            formControlName="lastName"
+            placeholder="Enter your last name"
+          />
+
+          @if (
+            registerForm.controls.lastName.touched &&
+            registerForm.controls.lastName.errors
+          ) {
+            <span class="register__field-error">
+              @if (registerForm.controls.lastName.hasError('required')) {
+                Last name is required.
+              } @else if (registerForm.controls.lastName.hasError('minlength')) {
+                Last name must contain at least 2 characters.
+              }
+            </span>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="register__field">
+          <label for="email">Email address</label>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+          />
+
+          @if (
+            registerForm.controls.email.touched &&
+            registerForm.controls.email.errors
+          ) {
+            <span class="register__field-error">
+              @if (registerForm.controls.email.hasError('required')) {
+                Email is required.
+              } @else if (registerForm.controls.email.hasError('email')) {
+                Please enter a valid email address.
+              }
+            </span>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="register__field">
+          <label for="password">Password</label>
+
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Create a password"
+          />
+
+          @if (
+            registerForm.controls.password.touched &&
+            registerForm.controls.password.errors
+          ) {
+            <span class="register__field-error">
+              @if (registerForm.controls.password.hasError('required')) {
+                Password is required.
+              } @else if (registerForm.controls.password.hasError('pattern')) {
+                Password must contain at least 8 characters, one uppercase
+                letter, one number, and one special character.
+              }
+            </span>
+          }
+        </div>
+
+        <!-- API error -->
+        @if (errorMessage()) {
+          <div class="register__error" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="register__submit"
+          [disabled]="isSubmitting()"
+        >
+          {{ isSubmitting() ? 'Creating account...' : 'Create account' }}
+        </button>
+
+      </form>
+
+      <p class="register__login">
+        Already have an account?
+        <a routerLink="/auth/login">Log in</a>
+      </p>
+
+    </div>
+  </div>
+
+  <div class="register__image-side">
+    <div class="register__image-overlay">
+      <h2>Your journey starts here.</h2>
+      <p>Discover new destinations. Travel with jiRails.</p>
+    </div>
+  </div>
+</section>

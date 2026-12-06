@@ -12,7 +12,6 @@ import {
   VerifyEmailResponse,
 } from './models/auth-models';
 import { Observable } from 'rxjs';
-import { observableToBeFn } from 'rxjs/internal/testing/TestScheduler';
 
 @Injectable({
   providedIn: 'root',

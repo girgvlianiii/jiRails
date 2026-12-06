@@ -1,1 +1,109 @@
-<p>verify-email works!</p>
+
+<section class="verify">
+  <div class="verify__card">
+    <a routerLink="/" class="verify__logo">
+      ji<span>Rails</span>
+    </a>
+
+    <div class="verify__heading">
+      <div class="verify__icon">✉</div>
+      <h1>Verify your email</h1>
+      <p>
+        We've sent a verification code to your email.
+        Enter it below to activate your account.
+      </p>
+    </div>
+
+    <form [formGroup]="verifyForm" (ngSubmit)="verifyUser()">
+      <div class="verify__field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+        />
+
+        @if (verifyForm.controls.email.touched && verifyForm.controls.email.errors) {
+          <span class="verify__field-error">
+            @if (verifyForm.controls.email.hasError('required')) {
+              Email is required.
+            } @else if (verifyForm.controls.email.hasError('email')) {
+              Please enter a valid email.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="verify__field">
+        <label for="code">Verification code</label>
+
+        <div class="verify__code-wrapper">
+          <div class="verify__cubes" aria-hidden="true">
+            @for (cube of [1, 2, 3, 4, 5, 6]; track cube) {
+              <span></span>
+            }
+          </div>
+
+          <input
+            id="code"
+            class="verify__code-input"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            formControlName="code"
+            placeholder="000000"
+          />
+        </div>
+
+        @if (verifyForm.controls.code.touched && verifyForm.controls.code.errors) {
+          <span class="verify__field-error">
+            @if (verifyForm.controls.code.hasError('required')) {
+              Verification code is required.
+            } @else if (verifyForm.controls.code.hasError('pattern')) {
+              Code must contain exactly 6 digits.
+            }
+          </span>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <div class="verify__error" role="alert">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      @if (successMessage()) {
+        <div class="verify__success" role="status">
+          {{ successMessage() }}
+        </div>
+      }
+
+      <button
+        class="verify__submit"
+        type="submit"
+        [disabled]="isSubmitting()"
+      >
+        {{ isSubmitting() ? 'Verifying...' : 'Verify email' }}
+      </button>
+    </form>
+
+    <div class="verify__resend">
+      <p>Didn't receive a code?</p>
+
+      <button
+        type="button"
+        class="verify__resend-button"
+        (click)="resendVerification()"
+        [disabled]="isResending()"
+      >
+        {{ isResending() ? 'Sending...' : 'Resend verification code' }}
+      </button>
+    </div>
+
+  </div>
+
+  <div class="verify__glow verify__glow--one"></div>
+  <div class="verify__glow verify__glow--two"></div>
+</section>

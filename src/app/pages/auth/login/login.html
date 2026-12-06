@@ -1,1 +1,118 @@
-<p>login works!</p>
+
+<section class="login">
+  <div class="login__form-side">
+    <div class="login__container">
+      <a routerLink="/" class="login__logo">
+        ji<span>Rails</span>
+      </a>
+
+      <div class="login__heading">
+        <span class="login__eyebrow">WELCOME BACK</span>
+        <h1>Good to see you again.</h1>
+        <p>Sign in to continue your journey with jiRails.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="loginUser()">
+        <div class="login__field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+          />
+
+          @if (loginForm.controls.email.touched && loginForm.controls.email.errors) {
+            <span class="login__field-error">
+              @if (loginForm.controls.email.hasError('required')) {
+                Email is required.
+              } @else if (loginForm.controls.email.hasError('email')) {
+                Please enter a valid email address.
+              }
+            </span>
+          }
+        </div>
+
+        <div class="login__field">
+          <div class="login__password-heading">
+            <label for="password">Password</label>
+            <a routerLink="/auth/forgot-password">Forgot password?</a>
+          </div>
+
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+
+          @if (
+            loginForm.controls.password.touched &&
+            loginForm.controls.password.hasError('required')
+          ) {
+            <span class="login__field-error">
+              Password is required.
+            </span>
+          }
+        </div>
+
+        @if (errorMessage()) {
+          <div class="login__error" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="login__submit"
+          [disabled]="isSubmitting()"
+        >
+          {{ isSubmitting() ? 'Signing in...' : 'Sign in' }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="login__register">
+        Don't have an account?
+        <a routerLink="/auth/register">Create one</a>
+      </p>
+
+      <a routerLink="/" class="login__back">
+        <span aria-hidden="true">←</span> Back to home
+      </a>
+    </div>
+  </div>
+
+  <div class="login__visual">
+    <div class="login__visual-content">
+      <span class="login__visual-label">THE JOURNEY CONTINUES</span>
+      <h2>Every journey begins with a destination.</h2>
+      <p>
+        Find your next adventure. Discover new places.
+        Let jiRails take you there.
+      </p>
+
+      <div class="login__route">
+        <div class="login__route-point">
+          <span></span>
+          <small>YOUR NEXT</small>
+          <strong>Adventure</strong>
+        </div>
+
+        <div class="login__route-line">
+          <span></span>
+        </div>
+
+        <div class="login__route-point login__route-point--end">
+          <span></span>
+          <small>STARTS HERE</small>
+          <strong>jiRails</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="login__visual-glow"></div>
+  </div>
+</section>

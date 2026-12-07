@@ -27,14 +27,21 @@
 
     <!-- Account actions -->
     <div class="header__actions">
-      <a routerLink="/auth/login" class="header__login">
-        Sign in
-      </a>
+      @if (isAuthenticated()) {
+        <a routerLink="/profile" class="header__register">
+          <i class="fa-solid fa-user"></i>
+          My Profile
+        </a>
+      } @else {
+        <a routerLink="/auth/login" class="header__login">
+          Sign in
+        </a>
 
-      <a routerLink="/auth/register" class="header__register">
-        Get started
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-      </a>
+        <a routerLink="/auth/register" class="header__register">
+          Get started
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      }
     </div>
 
     <!-- Mobile toggle -->
@@ -64,12 +71,21 @@
       </a>
 
       <div class="header__mobile-actions">
-        <a routerLink="/auth/login" (click)="closeMenu()">Sign in</a>
+        @if (isAuthenticated()) {
+          <a routerLink="/profile" (click)="closeMenu()">
+            <i class="fa-solid fa-user"></i>
+            My Profile
+          </a>
+        } @else {
+          <a routerLink="/auth/login" (click)="closeMenu()">
+            Sign in
+          </a>
 
-        <a routerLink="/auth/register" (click)="closeMenu()">
-          Get started
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
+          <a routerLink="/auth/register" (click)="closeMenu()">
+            Get started
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        }
       </div>
     </nav>
   </div>

@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
+import { guestGuard } from './core/guards/guest-guard';
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home/home').then((p) => p.Home) },
@@ -7,10 +9,12 @@ export const routes: Routes = [
     children: [
       {
         path: 'register',
+        canActivate: [guestGuard],
         loadComponent: () => import('./pages/auth/register/register').then((m) => m.Register),
       },
       {
         path: 'login',
+        canActivate: [guestGuard],
         loadComponent: () => import('./pages/auth/login/login').then((m) => m.Login),
       },
       {
@@ -18,10 +22,21 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/auth/verify-email/verify-email').then((p) => p.VerifyEmail),
       },
+      {
+        path: 'forgot-password',
+        loadComponent: () =>
+          import('./pages/auth/forgot-password/forgot-password').then((p) => p.ForgotPassword),
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () =>
+          import('./pages/auth/reset-password/reset-password').then((p) => p.ResetPassword),
+      },
     ],
   },
   {
     path: 'profile',
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/profile/profile').then((p) => p.Profile),
   },
 

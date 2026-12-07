@@ -8,6 +8,8 @@ import {
   RegisterRequest,
   RegisterResponse,
   ResendEmailResponse,
+  ResetPasswordRequest,
+  ResetPasswordResponse,
   VerifyEmailRequest,
   VerifyEmailResponse,
 } from './models/auth-models';
@@ -66,5 +68,11 @@ export class AuthService {
         },
       },
     );
+  }
+
+  resetPassword(data: ResetPasswordRequest): Observable<ResetPasswordResponse> {
+    return this.http.put<ResetPasswordResponse>(`${this.baseUrl}/auth/reset-password`, data, {
+      headers: this.httpOptions.headers,
+    });
   }
 }

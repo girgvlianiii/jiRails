@@ -62,7 +62,6 @@ export interface LoginResponse {
 
 // ========= FORGOT PASSWORD ========
 
-
 export interface ForgotPasswordResponse {
   data: string;
   meta: {
@@ -76,9 +75,25 @@ export interface ForgotPasswordResponse {
 
 // ========= RESEND EMAIL =========
 
-
-
 export interface ResendEmailResponse {
+  data: number;
+  meta: {
+    name: string;
+    description: string;
+    website: string;
+    location: string;
+    email: string;
+  };
+}
+
+// ======== RESET PASSWORD ============
+
+export interface ResetPasswordRequest {
+  token: string;
+  password: string;
+}
+
+export interface ResetPasswordResponse {
   data: number;
   meta: {
     name: string;

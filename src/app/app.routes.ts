@@ -40,6 +40,8 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/profile/profile').then((p) => p.Profile),
   },
 
+  { path: 'about', loadComponent: () => import('./pages/about/about').then((p) => p.About) },
+
   {
     path: '**',
     loadComponent: () => import('./pages/not-found/not-found').then((p) => p.NotFound),

@@ -1,12 +1,15 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { ProfileService } from '../../core/services/profile-service';
 import {
+  ChangePasswordRequest,
   EditProfileRequest,
   UserProfileResponse,
   UserResponse,
 } from '../../core/services/models/profile-models';
+import { TokenService } from '../../core/services/token-service';
 
 @Component({
   selector: 'app-profile',
@@ -17,6 +20,8 @@ import {
 export class Profile implements OnInit {
   private profileService = inject(ProfileService);
   private fb = inject(NonNullableFormBuilder);
+  private tokenService = inject(TokenService);
+  private router = inject(Router);
 
   // State
   profile = signal<UserProfileResponse | null>(null);
@@ -25,11 +30,20 @@ export class Profile implements OnInit {
   isEditing = signal<boolean>(false);
   isSaving = signal<boolean>(false);
 
+  isChangingPassword = signal<boolean>(false);
+  isDeletingAccount = signal<boolean>(false);
+
   activeTab = signal<'overview' | 'personal' | 'security'>('overview');
 
   errorMessage = signal<string | null>(null);
   formErrorMessage = signal<string | null>(null);
   successMessage = signal<string | null>(null);
+
+  passwordErrorMessage = signal<string | null>(null);
+  passwordSuccessMessage = signal<string | null>(null);
+
+  isDeleteModalOpen = signal<boolean>(false);
+  deleteErrorMessage = signal<string | null>(null);
 
   // Profile Form
   profileForm = this.fb.group({
@@ -40,6 +54,13 @@ export class Profile implements OnInit {
     address: [''],
     pictureUrl: [''],
     dateOfBirth: [''],
+  });
+
+  // Password Form
+  passwordForm = this.fb.group({
+    currentPassword: ['', Validators.required],
+    newPassword: ['', [Validators.required, Validators.minLength(8)]],
+    confirmPassword: ['', Validators.required],
   });
 
   // Get Profile
@@ -136,6 +157,89 @@ export class Profile implements OnInit {
         this.isSaving.set(false);
 
         this.formErrorMessage.set("We couldn't update your profile. Please try again.");
+      },
+    });
+  }
+
+  // Change Password
+  changePassword(): void {
+    if (this.passwordForm.invalid) {
+      this.passwordForm.markAllAsTouched();
+      return;
+    }
+
+    const { currentPassword, newPassword, confirmPassword } = this.passwordForm.getRawValue();
+
+    if (newPassword !== confirmPassword) {
+      this.passwordErrorMessage.set('Passwords do not match.');
+      return;
+    }
+
+    const data: ChangePasswordRequest = {
+      currentPassword,
+      newPassword,
+    };
+
+    this.isChangingPassword.set(true);
+    this.passwordErrorMessage.set(null);
+    this.passwordSuccessMessage.set(null);
+
+    this.profileService.changePassword(data).subscribe({
+      next: () => {
+        this.isChangingPassword.set(false);
+        this.passwordForm.reset();
+
+        this.passwordSuccessMessage.set('Your password has been changed successfully.');
+      },
+
+      error: (err) => {
+        console.error('CHANGE PASSWORD ERROR:', err);
+
+        this.isChangingPassword.set(false);
+
+        this.passwordErrorMessage.set(
+          "We couldn't change your password. Check your current password and try again.",
+        );
+      },
+    });
+  }
+
+  // Logout
+  logout(): void {
+    this.tokenService.clearTokens();
+    this.router.navigate(['/auth/login']);
+  }
+
+  // Open Delete Modal
+  openDeleteModal(): void {
+    this.isDeleteModalOpen.set(true);
+  }
+
+  // Close Delete Modal
+  closeDeleteModal(): void {
+    if (this.isDeletingAccount()) return;
+
+    this.isDeleteModalOpen.set(false);
+  }
+
+  // Delete Account
+  deleteAccount(): void {
+    this.isDeletingAccount.set(true);
+
+    this.profileService.deleteUser().subscribe({
+      next: () => {
+        this.isDeletingAccount.set(false);
+        this.isDeleteModalOpen.set(false);
+
+        this.tokenService.clearTokens();
+        this.router.navigate(['/auth/login']);
+      },
+
+      error: (err) => {
+        console.error('DELETE ACCOUNT ERROR:', err);
+
+        this.isDeletingAccount.set(false);
+        this.deleteErrorMessage.set("We couldn't delete your account. Please try again.");
       },
     });
   }

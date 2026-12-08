@@ -1,4 +1,3 @@
-
 :host {
   display: block;
   min-height: 100%;
@@ -60,6 +59,17 @@
       border-color: #34d399;
       color: #34d399;
       background: rgba(52, 211, 153, 0.06);
+    }
+  }
+
+  &--danger {
+    color: #fff;
+    background: #dc4545;
+
+    &:hover:not(:disabled) {
+      background: #ef5555;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 18px rgba(220, 69, 69, 0.18);
     }
   }
 }
@@ -156,6 +166,7 @@
   background: #34d399;
   border-radius: 50%;
   box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+  animation: pulse-glow 2.5s ease-in-out infinite;
 }
 
 // Identity
@@ -165,11 +176,7 @@
   gap: 20px;
   padding: 26px;
   margin-bottom: 30px;
-  background: linear-gradient(
-    115deg,
-    rgba(52, 211, 153, 0.07),
-    rgba(255, 255, 255, 0.015)
-  );
+  background: linear-gradient(115deg, rgba(52, 211, 153, 0.07), rgba(255, 255, 255, 0.015));
   border: 1px solid rgba(221, 251, 240, 0.09);
   border-radius: 16px;
 }
@@ -455,46 +462,61 @@
 }
 
 // Security
-.security-card {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  padding: 21px;
+.security-section {
+  padding: 25px;
   background: rgba(2, 11, 10, 0.38);
   border: 1px solid rgba(221, 251, 240, 0.07);
   border-radius: 12px;
 
-  &__icon {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    color: #34d399;
-    background: rgba(52, 211, 153, 0.09);
-    border-radius: 10px;
+  & + & {
+    margin-top: 17px;
   }
 
-  h3 {
-    margin: 0;
-    font-size: 0.95rem;
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 23px;
+
+    h3 {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 6px 0 0;
+      color: rgba(221, 251, 240, 0.48);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
   }
 
-  p {
-    margin: 6px 0 0;
-    color: rgba(221, 251, 240, 0.48);
-    font-size: 0.8rem;
+  &--danger {
+    background: rgba(248, 113, 113, 0.025);
+    border-color: rgba(248, 113, 113, 0.18);
+
+    .security-section__heading {
+      h3 {
+        color: #fca5a5;
+      }
+    }
   }
 }
 
-.coming-soon {
-  margin-left: auto;
-  padding: 7px 10px;
-  color: rgba(221, 251, 240, 0.5);
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 20px;
-  font-size: 0.7rem;
-  white-space: nowrap;
+.security-card__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.09);
+  border-radius: 10px;
+
+  &--danger {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+  }
 }
 
 // Animations
@@ -555,6 +577,10 @@
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .security-section {
+    padding: 21px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -572,12 +598,12 @@
     flex-direction: column;
   }
 
-  .security-card {
-    flex-wrap: wrap;
+  .security-section__heading {
+    align-items: flex-start;
   }
 
-  .coming-soon {
-    margin-left: 61px;
+  .security-section > .btn {
+    width: 100%;
   }
 
   .form-actions {
@@ -586,5 +612,221 @@
     .btn {
       width: 100%;
     }
+  }
+}
+
+// Delete Account Modal
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  animation: modal-fade-in 0.2s ease;
+}
+
+.delete-modal {
+  width: min(440px, 100%);
+  padding: 36px;
+  text-align: center;
+  background: #071512;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  animation: modal-slide-up 0.25s ease;
+
+  &__icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 50%;
+    font-size: 23px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    color: var(--color-mist);
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 28px;
+    color: rgba(221, 251, 240, 0.62);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+
+    button {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+}
+
+// Animations
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 15px rgba(52, 211, 153, 0.7);
+  }
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Modal Responsive
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 16px;
+  }
+
+  .delete-modal {
+    padding: 30px 22px;
+
+    h2 {
+      font-size: 21px;
+    }
+
+    &__actions {
+      flex-direction: column-reverse;
+    }
+  }
+}
+
+.profile-heading {
+  animation: fade-up 0.55s ease both;
+}
+
+.profile-identity {
+  animation: fade-up 0.65s ease both;
+}
+
+.profile-tabs {
+  animation: fade-up 0.7s ease both;
+}
+
+.tab-content {
+  animation: fade-up 0.45s ease both;
+}
+
+.info-card {
+  animation: fade-up 0.5s ease both;
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.08}s;
+    }
+  }
+}
+
+.security-section {
+  animation: fade-up 0.5s ease both;
+}
+
+.delete-modal {
+  animation: modal-slide-up 0.25s ease both;
+}
+
+.modal-overlay {
+  animation: modal-fade-in 0.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

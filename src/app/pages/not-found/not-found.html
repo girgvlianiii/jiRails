@@ -1,1 +1,47 @@
-<p>not-found works!</p>
+<main class="not-found">
+  <div class="not-found__glow not-found__glow--one"></div>
+  <div class="not-found__glow not-found__glow--two"></div>
+
+  <section class="not-found__content">
+    <div class="not-found__icon">
+      <i class="fa-solid fa-train"></i>
+    </div>
+
+    <span class="eyebrow">OFF THE TRACKS</span>
+
+    <h1>
+      4<span>0</span>4
+    </h1>
+
+    <h2>This destination doesn't exist.</h2>
+
+    <p>
+      Looks like you've taken a wrong turn. The page you're looking for
+      may have been moved, removed, or never existed in the first place.
+    </p>
+
+    <div class="not-found__actions">
+      <a routerLink="/" class="btn btn--primary">
+        <i class="fa-solid fa-house"></i>
+        Back to home
+      </a>
+
+      <button class="btn btn--secondary" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Go back
+      </button>
+    </div>
+
+    <div class="not-found__track">
+      <div class="not-found__track-line"></div>
+      <div class="not-found__track-dot"></div>
+      <div class="not-found__track-dot"></div>
+      <div class="not-found__track-dot"></div>
+      <div class="not-found__track-dot"></div>
+    </div>
+
+    <span class="not-found__footer">
+      JIRAILS <span>—</span> EVERY JOURNEY HAS A DESTINATION
+    </span>
+  </section>
+</main>

@@ -1,3 +1,4 @@
+
 @if (isLoading()) {
   <section class="profile-state">
     <div class="loader"></div>
@@ -39,7 +40,7 @@
         @if (user.details?.pictureUrl) {
           <img [src]="user.details?.pictureUrl" alt="Profile picture" />
         } @else {
-          <span> {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }} </span>
+          <span>{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
         }
       </div>
 
@@ -98,9 +99,7 @@
               <i class="fa-solid fa-phone"></i>
             </div>
             <span>Phone number</span>
-            <strong>
-              {{ user.details?.phoneNumber || 'Not provided' }}
-            </strong>
+            <strong>{{ user.details?.phoneNumber || 'Not provided' }}</strong>
           </article>
 
           <article class="info-card">
@@ -108,9 +107,7 @@
               <i class="fa-solid fa-location-dot"></i>
             </div>
             <span>Address</span>
-            <strong>
-              {{ user.details?.address || 'Not provided' }}
-            </strong>
+            <strong>{{ user.details?.address || 'Not provided' }}</strong>
           </article>
 
           <article class="info-card">
@@ -118,9 +115,7 @@
               <i class="fa-regular fa-calendar"></i>
             </div>
             <span>Date of birth</span>
-            <strong>
-              {{ user.details?.dob?.slice(0, 10) || 'Not provided' }}
-            </strong>
+            <strong>{{ user.details?.dob?.slice(0, 10) || 'Not provided' }}</strong>
           </article>
         </div>
 
@@ -175,7 +170,6 @@
             <!-- First Name -->
             <div class="form-field">
               <label for="firstName">First name</label>
-
               <input
                 id="firstName"
                 type="text"
@@ -184,17 +178,14 @@
                 placeholder="Your first name"
               />
 
-              @if (
-                profileForm.controls.firstName.touched && profileForm.controls.firstName.invalid
-              ) {
-                <small class="field-error"> First name is required. </small>
+              @if (profileForm.controls.firstName.touched && profileForm.controls.firstName.invalid) {
+                <small class="field-error">First name is required.</small>
               }
             </div>
 
             <!-- Last Name -->
             <div class="form-field">
               <label for="lastName">Last name</label>
-
               <input
                 id="lastName"
                 type="text"
@@ -204,14 +195,13 @@
               />
 
               @if (profileForm.controls.lastName.touched && profileForm.controls.lastName.invalid) {
-                <small class="field-error"> Last name is required. </small>
+                <small class="field-error">Last name is required.</small>
               }
             </div>
 
             <!-- Email -->
             <div class="form-field">
               <label for="email">Email address</label>
-
               <input
                 id="email"
                 type="email"
@@ -224,18 +214,18 @@
                 profileForm.controls.email.touched &&
                 profileForm.controls.email.hasError('required')
               ) {
-                <small class="field-error"> Email is required. </small>
+                <small class="field-error">Email is required.</small>
               } @else if (
-                profileForm.controls.email.touched && profileForm.controls.email.hasError('email')
+                profileForm.controls.email.touched &&
+                profileForm.controls.email.hasError('email')
               ) {
-                <small class="field-error"> Enter a valid email address. </small>
+                <small class="field-error">Enter a valid email address.</small>
               }
             </div>
 
             <!-- Phone -->
             <div class="form-field">
               <label for="phoneNumber">Phone number</label>
-
               <input
                 id="phoneNumber"
                 type="tel"
@@ -248,7 +238,6 @@
             <!-- Date of Birth -->
             <div class="form-field">
               <label for="dateOfBirth">Date of birth</label>
-
               <input
                 id="dateOfBirth"
                 type="date"
@@ -260,7 +249,6 @@
             <!-- Picture URL -->
             <div class="form-field">
               <label for="pictureUrl">Profile picture URL</label>
-
               <input
                 id="pictureUrl"
                 type="url"
@@ -273,7 +261,6 @@
             <!-- Address -->
             <div class="form-field form-field--full">
               <label for="address">Address</label>
-
               <input
                 id="address"
                 type="text"
@@ -322,19 +309,215 @@
           </div>
         </div>
 
-        <div class="security-card">
-          <div class="security-card__icon">
-            <i class="fa-solid fa-lock"></i>
+        <!-- Change Password -->
+        <div class="security-section">
+          <div class="security-section__heading">
+            <div class="security-card__icon">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div>
+              <h3>Change password</h3>
+              <p>Choose a new password to keep your account secure.</p>
+            </div>
           </div>
 
-          <div>
-            <h3>Password</h3>
-            <p>Change your password to keep your account secure.</p>
+          @if (passwordSuccessMessage()) {
+            <div class="message message--success">
+              <i class="fa-solid fa-circle-check"></i>
+              {{ passwordSuccessMessage() }}
+            </div>
+          }
+
+          @if (passwordErrorMessage()) {
+            <div class="message message--error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ passwordErrorMessage() }}
+            </div>
+          }
+
+          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+            <div class="form-grid">
+              <!-- Current Password -->
+              <div class="form-field form-field--full">
+                <label for="currentPassword">Current password</label>
+                <input
+                  id="currentPassword"
+                  type="password"
+                  formControlName="currentPassword"
+                  placeholder="Enter your current password"
+                  autocomplete="current-password"
+                />
+
+                @if (
+                  passwordForm.controls.currentPassword.touched &&
+                  passwordForm.controls.currentPassword.invalid
+                ) {
+                  <small class="field-error">Current password is required.</small>
+                }
+              </div>
+
+              <!-- New Password -->
+              <div class="form-field">
+                <label for="newPassword">New password</label>
+                <input
+                  id="newPassword"
+                  type="password"
+                  formControlName="newPassword"
+                  placeholder="Enter a new password"
+                  autocomplete="new-password"
+                />
+
+                @if (
+                  passwordForm.controls.newPassword.touched &&
+                  passwordForm.controls.newPassword.hasError('required')
+                ) {
+                  <small class="field-error">New password is required.</small>
+                } @else if (
+                  passwordForm.controls.newPassword.touched &&
+                  passwordForm.controls.newPassword.hasError('minlength')
+                ) {
+                  <small class="field-error">Password must contain at least 8 characters.</small>
+                }
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="form-field">
+                <label for="confirmPassword">Confirm new password</label>
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  formControlName="confirmPassword"
+                  placeholder="Confirm your new password"
+                  autocomplete="new-password"
+                />
+
+                @if (
+                  passwordForm.controls.confirmPassword.touched &&
+                  passwordForm.controls.confirmPassword.invalid
+                ) {
+                  <small class="field-error">Please confirm your password.</small>
+                }
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary" [disabled]="isChangingPassword()">
+                @if (isChangingPassword()) {
+                  <span class="button-loader"></span>
+                  Updating...
+                } @else {
+                  <i class="fa-solid fa-key"></i>
+                  Update password
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Logout -->
+        <div class="security-section">
+          <div class="security-section__heading">
+            <div class="security-card__icon">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+
+            <div>
+              <h3>Log out</h3>
+              <p>Sign out of your jiRails account on this device.</p>
+            </div>
           </div>
 
-          <span class="coming-soon">Coming soon</span>
+          <button class="btn btn--outline" type="button" (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log out
+          </button>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="security-section security-section--danger">
+          <div class="security-section__heading">
+            <div class="security-card__icon security-card__icon--danger">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <div>
+              <h3>Delete account</h3>
+              <p>
+                Permanently delete your account and associated profile information.
+                This action cannot be undone.
+              </p>
+            </div>
+          </div>
+
+          @if (deleteErrorMessage()) {
+            <div class="message message--error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{ deleteErrorMessage() }}
+            </div>
+          }
+
+          <button
+            class="btn btn--danger"
+            type="button"
+            (click)="openDeleteModal()"
+            [disabled]="isDeletingAccount()"
+          >
+            <i class="fa-solid fa-trash"></i>
+            Delete my account
+          </button>
         </div>
       </section>
+    }
+
+    <!-- Delete Account Confirmation Modal -->
+    @if (isDeleteModalOpen()) {
+      <div class="modal-overlay" (click)="closeDeleteModal()">
+        <section
+          class="delete-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-modal-title"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="delete-modal__icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+
+          <h2 id="delete-modal-title">Delete your account?</h2>
+
+          <p>
+            This action is permanent. Your account and associated profile
+            information will be deleted.
+          </p>
+
+          <div class="delete-modal__actions">
+            <button
+              type="button"
+              class="btn btn--outline"
+              [disabled]="isDeletingAccount()"
+              (click)="closeDeleteModal()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              class="btn btn--danger"
+              [disabled]="isDeletingAccount()"
+              (click)="deleteAccount()"
+            >
+              @if (isDeletingAccount()) {
+                <span class="button-loader"></span>
+                Deleting...
+              } @else {
+                <i class="fa-solid fa-trash"></i>
+                Delete Account
+              }
+            </button>
+          </div>
+        </section>
+      </div>
     }
   </main>
 }

@@ -1,1 +1,340 @@
-<p>profile works!</p>
+@if (isLoading()) {
+  <section class="profile-state">
+    <div class="loader"></div>
+    <p>Loading your profile...</p>
+  </section>
+} @else if (errorMessage()) {
+  <section class="profile-state">
+    <div class="state-icon">
+      <i class="fa-solid fa-circle-exclamation"></i>
+    </div>
+
+    <h2>Something went wrong</h2>
+    <p>{{ errorMessage() }}</p>
+
+    <button class="btn btn--primary" (click)="getProfile()">
+      <i class="fa-solid fa-rotate-right"></i>
+      Try Again
+    </button>
+  </section>
+} @else if (profile(); as user) {
+  <main class="profile-page">
+    <!-- Page Header -->
+    <section class="profile-heading">
+      <div>
+        <span class="eyebrow">ACCOUNT CENTER</span>
+        <h1>My Profile</h1>
+        <p>Manage your personal information and account settings.</p>
+      </div>
+
+      <div class="account-status">
+        <span class="status-dot"></span>
+        Active account
+      </div>
+    </section>
+
+    <!-- Profile Identity -->
+    <section class="profile-identity">
+      <div class="avatar">
+        @if (user.details?.pictureUrl) {
+          <img [src]="user.details?.pictureUrl" alt="Profile picture" />
+        } @else {
+          <span> {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }} </span>
+        }
+      </div>
+
+      <div class="identity-info">
+        <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+        <p>{{ user.email }}</p>
+        <span class="identity-id">Account #{{ user.id }}</span>
+      </div>
+
+      <button class="btn btn--outline identity-edit" (click)="setActiveTab('personal')">
+        <i class="fa-solid fa-pen"></i>
+        Edit profile
+      </button>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="profile-tabs">
+      <button [class.active]="activeTab() === 'overview'" (click)="setActiveTab('overview')">
+        <i class="fa-solid fa-grid-2"></i>
+        Overview
+      </button>
+
+      <button [class.active]="activeTab() === 'personal'" (click)="setActiveTab('personal')">
+        <i class="fa-regular fa-user"></i>
+        Personal information
+      </button>
+
+      <button [class.active]="activeTab() === 'security'" (click)="setActiveTab('security')">
+        <i class="fa-solid fa-shield-halved"></i>
+        Security
+      </button>
+    </nav>
+
+    <!-- Overview -->
+    @if (activeTab() === 'overview') {
+      <section class="tab-content">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR ACCOUNT</span>
+            <h2>Account overview</h2>
+            <p>Here's a summary of your profile information.</p>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <article class="info-card">
+            <div class="info-card__icon">
+              <i class="fa-regular fa-envelope"></i>
+            </div>
+            <span>Email address</span>
+            <strong>{{ user.email || 'Not provided' }}</strong>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card__icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <span>Phone number</span>
+            <strong>
+              {{ user.details?.phoneNumber || 'Not provided' }}
+            </strong>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card__icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <span>Address</span>
+            <strong>
+              {{ user.details?.address || 'Not provided' }}
+            </strong>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card__icon">
+              <i class="fa-regular fa-calendar"></i>
+            </div>
+            <span>Date of birth</span>
+            <strong>
+              {{ user.details?.dob?.slice(0, 10) || 'Not provided' }}
+            </strong>
+          </article>
+        </div>
+
+        <div class="overview-footer">
+          <div>
+            <h3>Keep your information up to date</h3>
+            <p>Make sure your contact details are always correct.</p>
+          </div>
+
+          <button class="btn btn--primary" (click)="setActiveTab('personal')">
+            Update information
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+    }
+
+    <!-- Personal Information -->
+    @if (activeTab() === 'personal') {
+      <section class="tab-content">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PROFILE DETAILS</span>
+            <h2>Personal information</h2>
+            <p>Manage the information associated with your account.</p>
+          </div>
+
+          @if (!isEditing()) {
+            <button class="btn btn--primary" (click)="startEditing()">
+              <i class="fa-solid fa-pen"></i>
+              Edit details
+            </button>
+          }
+        </div>
+
+        @if (successMessage()) {
+          <div class="message message--success">
+            <i class="fa-solid fa-circle-check"></i>
+            {{ successMessage() }}
+          </div>
+        }
+
+        @if (formErrorMessage()) {
+          <div class="message message--error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {{ formErrorMessage() }}
+          </div>
+        }
+
+        <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+          <div class="form-grid">
+            <!-- First Name -->
+            <div class="form-field">
+              <label for="firstName">First name</label>
+
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                [readOnly]="!isEditing()"
+                placeholder="Your first name"
+              />
+
+              @if (
+                profileForm.controls.firstName.touched && profileForm.controls.firstName.invalid
+              ) {
+                <small class="field-error"> First name is required. </small>
+              }
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-field">
+              <label for="lastName">Last name</label>
+
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                [readOnly]="!isEditing()"
+                placeholder="Your last name"
+              />
+
+              @if (profileForm.controls.lastName.touched && profileForm.controls.lastName.invalid) {
+                <small class="field-error"> Last name is required. </small>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-field">
+              <label for="email">Email address</label>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                [readOnly]="!isEditing()"
+                placeholder="Your email address"
+              />
+
+              @if (
+                profileForm.controls.email.touched &&
+                profileForm.controls.email.hasError('required')
+              ) {
+                <small class="field-error"> Email is required. </small>
+              } @else if (
+                profileForm.controls.email.touched && profileForm.controls.email.hasError('email')
+              ) {
+                <small class="field-error"> Enter a valid email address. </small>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div class="form-field">
+              <label for="phoneNumber">Phone number</label>
+
+              <input
+                id="phoneNumber"
+                type="tel"
+                formControlName="phoneNumber"
+                [readOnly]="!isEditing()"
+                placeholder="Your phone number"
+              />
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-field">
+              <label for="dateOfBirth">Date of birth</label>
+
+              <input
+                id="dateOfBirth"
+                type="date"
+                formControlName="dateOfBirth"
+                [readOnly]="!isEditing()"
+              />
+            </div>
+
+            <!-- Picture URL -->
+            <div class="form-field">
+              <label for="pictureUrl">Profile picture URL</label>
+
+              <input
+                id="pictureUrl"
+                type="url"
+                formControlName="pictureUrl"
+                [readOnly]="!isEditing()"
+                placeholder="https://example.com/image.jpg"
+              />
+            </div>
+
+            <!-- Address -->
+            <div class="form-field form-field--full">
+              <label for="address">Address</label>
+
+              <input
+                id="address"
+                type="text"
+                formControlName="address"
+                [readOnly]="!isEditing()"
+                placeholder="Your address"
+              />
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          @if (isEditing()) {
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn--outline"
+                (click)="cancelEditing()"
+                [disabled]="isSaving()"
+              >
+                Cancel
+              </button>
+
+              <button type="submit" class="btn btn--primary" [disabled]="isSaving()">
+                @if (isSaving()) {
+                  <span class="button-loader"></span>
+                  Saving...
+                } @else {
+                  <i class="fa-solid fa-check"></i>
+                  Save changes
+                }
+              </button>
+            </div>
+          }
+        </form>
+      </section>
+    }
+
+    <!-- Security -->
+    @if (activeTab() === 'security') {
+      <section class="tab-content">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ACCOUNT PROTECTION</span>
+            <h2>Security settings</h2>
+            <p>Manage your password and account security.</p>
+          </div>
+        </div>
+
+        <div class="security-card">
+          <div class="security-card__icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+
+          <div>
+            <h3>Password</h3>
+            <p>Change your password to keep your account secure.</p>
+          </div>
+
+          <span class="coming-soon">Coming soon</span>
+        </div>
+      </section>
+    }
+  </main>
+}

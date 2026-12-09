@@ -1,0 +1,264 @@
+
+<main class="details-page">
+
+  @if (isLoading()) {
+    <section class="loading-state">
+      <div class="skeleton-hero"></div>
+
+      <div class="skeleton-layout">
+        <div class="skeleton-panel"></div>
+        <div class="skeleton-panel"></div>
+      </div>
+    </section>
+  } @else if (errorMessage()) {
+    <section class="state-container error-state">
+      <div class="state-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+
+      <span class="eyebrow">SOMETHING WENT WRONG</span>
+      <h2>Unable to load train</h2>
+      <p>{{ errorMessage() }}</p>
+
+      <div class="state-actions">
+        <button class="primary-button" (click)="retry()">
+          <i class="fa-solid fa-rotate-right"></i>
+          Try again
+        </button>
+
+        <button class="secondary-button" (click)="goBack()">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to trains
+        </button>
+      </div>
+    </section>
+  } @else if (train(); as train) {
+
+    <button class="back-button" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to all trains
+    </button>
+
+    <!-- Hero -->
+    <section class="details-hero">
+      <div class="hero-image">
+        <img
+          [src]="train.thumbnail"
+          [alt]="train.name"
+        />
+        <div class="image-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="eyebrow">
+          <span class="eyebrow-line"></span>
+          JIRAILS TRAIN FLEET
+        </span>
+
+        <h1>{{ train.name }}</h1>
+
+        <p>
+          Train number {{ train.number }}.
+          Explore its available coaches, seating capacity
+          and scheduled journeys.
+        </p>
+
+        <div class="hero-badges">
+          <span>
+            <i class="fa-solid fa-train"></i>
+            Train #{{ train.number }}
+          </span>
+
+          <span>
+            <i class="fa-solid fa-chair"></i>
+            {{ train.coachesCount }} Coaches
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-decoration">
+        <i class="fa-solid fa-train"></i>
+        <div class="decoration-circle circle-one"></div>
+        <div class="decoration-circle circle-two"></div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="overview-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">TRAIN OVERVIEW</span>
+          <h2>At a glance</h2>
+        </div>
+
+        <span class="train-id">ID #{{ train.id }}</span>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-card">
+          <div class="overview-icon">
+            <i class="fa-solid fa-train"></i>
+          </div>
+          <div>
+            <span>Train number</span>
+            <strong>{{ train.number }}</strong>
+          </div>
+        </article>
+
+        <article class="overview-card">
+          <div class="overview-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div>
+            <span>Total coaches</span>
+            <strong>{{ train.coachesCount }}</strong>
+          </div>
+        </article>
+
+        <article class="overview-card">
+          <div class="overview-icon">
+            <i class="fa-solid fa-chair"></i>
+          </div>
+          <div>
+            <span>Total seats</span>
+            <strong>{{ train.totalSeats }}</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Coaches -->
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">ONBOARD EXPERIENCE</span>
+          <h2>Available coaches</h2>
+          <p>Explore the different coach classes and their prices.</p>
+        </div>
+
+        <span class="section-count">
+          {{ train.coaches.length }} coaches
+        </span>
+      </div>
+
+      @if (train.coaches.length) {
+        <div class="coaches-grid">
+          @for (coach of train.coaches; track coach.id) {
+            <article class="coach-card">
+              <div class="coach-top">
+                <div class="coach-icon">
+                  <i class="fa-solid fa-couch"></i>
+                </div>
+
+                <span class="coach-number">
+                  COACH {{ coach.number }}
+                </span>
+              </div>
+
+              <h3>{{ coach.class }}</h3>
+
+              <div class="coach-details">
+                <div>
+                  <i class="fa-solid fa-chair"></i>
+                  <span>{{ coach.seatCount }} seats</span>
+                </div>
+
+                <div>
+                  <i class="fa-solid fa-ticket"></i>
+                  <span>Train #{{ coach.trainId }}</span>
+                </div>
+              </div>
+
+              <div class="coach-price">
+                <span>Ticket price</span>
+                <strong>{{ coach.price }} <small>GEL</small></strong>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="fa-solid fa-couch"></i>
+          <h3>No coaches available</h3>
+          <p>There are currently no coaches listed for this train.</p>
+        </div>
+      }
+    </section>
+
+    <!-- Schedules -->
+    <section class="content-section schedules-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">JOURNEY INFORMATION</span>
+          <h2>Train schedules</h2>
+          <p>Explore the available routes for this train.</p>
+        </div>
+
+        <span class="section-count">
+          {{ train.schedules.length }} routes
+        </span>
+      </div>
+
+      @if (train.schedules.length) {
+        <div class="schedules-list">
+          @for (schedule of train.schedules; track schedule.id) {
+            <article class="schedule-card">
+              <div class="schedule-time">
+                <span>DEPARTURE</span>
+                <strong>{{ schedule.departureTime | date:'HH:mm' }}</strong>
+                <small>{{ schedule.departureTime | date:'mediumDate' }}</small>
+              </div>
+
+              <div class="route-visual">
+                <span class="route-dot"></span>
+                <span class="route-line"></span>
+                <i class="fa-solid fa-train"></i>
+                <span class="route-line"></span>
+                <span class="route-dot destination-dot"></span>
+              </div>
+
+              <div class="route-cities">
+                <div>
+                  <span>FROM</span>
+                  <strong>{{ schedule.origin }}</strong>
+                </div>
+
+                <div>
+                  <span>TO</span>
+                  <strong>{{ schedule.destination }}</strong>
+                </div>
+              </div>
+
+              <div class="schedule-number">
+                <span>SCHEDULE</span>
+                <strong>#{{ schedule.id }}</strong>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="fa-solid fa-calendar-xmark"></i>
+          <h3>No schedules available</h3>
+          <p>There are currently no scheduled journeys for this train.</p>
+        </div>
+      }
+    </section>
+
+  } @else {
+    <section class="state-container">
+      <div class="state-icon">
+        <i class="fa-solid fa-train"></i>
+      </div>
+
+      <h2>Train not found</h2>
+      <p>We couldn't find the train you're looking for.</p>
+
+      <button class="primary-button" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to trains
+      </button>
+    </section>
+  }
+
+</main>

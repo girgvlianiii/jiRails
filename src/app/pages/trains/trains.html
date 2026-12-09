@@ -1,0 +1,214 @@
+<section class="trains-page">
+  <!-- Hero -->
+  <div class="trains-hero">
+    <div class="hero-content">
+      <span class="eyebrow">
+        <span class="eyebrow-line"></span>
+        JIRAILS · EXPLORE
+      </span>
+
+      <h1>
+        Find your next
+        <span>destination.</span>
+      </h1>
+
+      <p>
+        Discover our trains, explore destinations, and find the perfect journey for your next
+        adventure.
+      </p>
+    </div>
+
+    <div class="hero-decoration">
+      <i class="fa-solid fa-train"></i>
+      <span class="decoration-circle circle-one"></span>
+      <span class="decoration-circle circle-two"></span>
+    </div>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="trains-toolbar">
+    <div class="toolbar-heading">
+      <div>
+        <span class="section-label">OUR FLEET</span>
+        <h2>Explore trains</h2>
+      </div>
+
+      <span class="train-count"> {{ trains().length }} trains </span>
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="text"
+        placeholder="Search by name, train number or ID..."
+        [value]="searchQuery()"
+        (input)="searchQuery.set($any($event.target).value)"
+        (keydown.enter)="search()"
+      />
+
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="clear-search"
+          aria-label="Clear search"
+          (click)="searchQuery.set(''); getTrains()"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      }
+
+      <button type="button" class="search-button" (click)="search()">Search</button>
+    </div>
+
+    <div class="filters">
+      <div class="filter-field">
+        <label for="origin">Origin</label>
+
+        <div class="filter-input">
+          <i class="fa-solid fa-location-dot"></i>
+
+          <input
+            id="origin"
+            type="text"
+            placeholder="Departure station"
+            [value]="originFilter()"
+            (input)="originFilter.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label for="destination">Destination</label>
+
+        <div class="filter-input">
+          <i class="fa-solid fa-location-crosshairs"></i>
+
+          <input
+            id="destination"
+            type="text"
+            placeholder="Arrival station"
+            [value]="destinationFilter()"
+            (input)="destinationFilter.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+
+      <button type="button" class="filter-button" (click)="filter()">
+        <i class="fa-solid fa-sliders"></i>
+        Apply filters
+      </button>
+
+      <button type="button" class="reset-button" (click)="clearFilters()">
+        <i class="fa-solid fa-rotate-left"></i>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- Train List -->
+  <div class="trains-content">
+    @if (isLoading()) {
+      <div class="trains-grid">
+        @for (skeleton of [1, 2, 3, 4, 5]; track skeleton) {
+          <div class="train-skeleton">
+            <div class="skeleton-image"></div>
+
+            <div class="skeleton-content">
+              <div class="skeleton-line short"></div>
+              <div class="skeleton-line long"></div>
+              <div class="skeleton-line medium"></div>
+
+              <div class="skeleton-divider"></div>
+
+              <div class="skeleton-footer"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (errorMessage()) {
+      <div class="state-container error-state">
+        <div class="state-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h3>Something went wrong</h3>
+        <p>{{ errorMessage() }}</p>
+
+        <button type="button" class="state-button" (click)="getTrains()">
+          <i class="fa-solid fa-rotate-right"></i>
+          Try again
+        </button>
+      </div>
+    } @else if (trains().length === 0) {
+      <div class="state-container empty-state">
+        <div class="state-icon">
+          <i class="fa-solid fa-train"></i>
+        </div>
+
+        <h3>No trains found</h3>
+        <p>
+          We couldn't find any trains matching your criteria. Try adjusting your search or filters.
+        </p>
+
+        <button type="button" class="state-button" (click)="clearFilters()">
+          <i class="fa-solid fa-rotate-left"></i>
+          Clear filters
+        </button>
+      </div>
+    } @else {
+      <div class="trains-grid">
+        @for (train of trains(); track train.id) {
+          <article class="train-card"
+          (click)="viewTrain(train.id)"
+          (keydown.enter)="viewTrain(train.id)"
+          tabindex="0"
+          role="link">
+            <div class="card-image">
+              <img [src]="train.thumbnail" [alt]="train.name" loading="lazy" />
+
+              <div class="image-overlay"></div>
+
+              <span class="train-number"> #{{ train.number }} </span>
+
+              <span class="fleet-label">JI RAILS FLEET</span>
+            </div>
+
+            <div class="card-content">
+              <div class="card-heading">
+                <div>
+                  <span class="card-label">TRAIN {{ train.id }}</span>
+                  <h3>{{ train.name }}</h3>
+                </div>
+
+                <div class="train-icon">
+                  <i class="fa-solid fa-train"></i>
+                </div>
+              </div>
+
+              <div class="card-divider"></div>
+
+              <div class="train-specs">
+                <div class="spec">
+                  <i class="fa-solid fa-layer-group"></i>
+                  <div>
+                    <strong>{{ train.coachesCount }}</strong>
+                    <span>Coaches</span>
+                  </div>
+                </div>
+
+                <div class="spec">
+                  <i class="fa-solid fa-chair"></i>
+                  <div>
+                    <strong>{{ train.totalSeats }}</strong>
+                    <span>Total seats</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -42,10 +42,7 @@
     <!-- Hero -->
     <section class="details-hero">
       <div class="hero-image">
-        <img
-          [src]="train.thumbnail"
-          [alt]="train.name"
-        />
+        <img [src]="train.thumbnail" [alt]="train.name" />
         <div class="image-overlay"></div>
       </div>
 
@@ -136,14 +133,33 @@
           <p>Explore the different coach classes and their prices.</p>
         </div>
 
-        <span class="section-count">
-          {{ train.coaches.length }} coaches
-        </span>
+        @if (!isCoachesLoading() && !coachesError()) {
+          <span class="section-count">
+            {{ coaches().length }} coaches
+          </span>
+        }
       </div>
 
-      @if (train.coaches.length) {
+      @if (isCoachesLoading()) {
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <h3>Loading coaches</h3>
+          <p>Fetching available coaches...</p>
+        </div>
+      } @else if (coachesError()) {
+        <div class="empty-state">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <h3>Couldn't load coaches</h3>
+          <p>{{ coachesError() }}</p>
+
+          <button class="primary-button" (click)="retryCoaches()">
+            <i class="fa-solid fa-rotate-right"></i>
+            Try again
+          </button>
+        </div>
+      } @else if (coaches().length) {
         <div class="coaches-grid">
-          @for (coach of train.coaches; track coach.id) {
+          @for (coach of coaches(); track coach.id) {
             <article class="coach-card">
               <div class="coach-top">
                 <div class="coach-icon">
@@ -194,19 +210,37 @@
           <p>Explore the available routes for this train.</p>
         </div>
 
-        <span class="section-count">
-          {{ train.schedules.length }} routes
-        </span>
+        @if (!isSchedulesLoading() && !schedulesError()) {
+          <span class="section-count">
+            {{ schedules().length }} routes
+          </span>
+        }
       </div>
 
-      @if (train.schedules.length) {
+      @if (isSchedulesLoading()) {
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <h3>Loading schedules</h3>
+          <p>Fetching available journeys...</p>
+        </div>
+      } @else if (schedulesError()) {
+        <div class="empty-state">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <h3>Couldn't load schedules</h3>
+          <p>{{ schedulesError() }}</p>
+
+          <button class="primary-button" (click)="retrySchedules()">
+            <i class="fa-solid fa-rotate-right"></i>
+            Try again
+          </button>
+        </div>
+      } @else if (schedules().length) {
         <div class="schedules-list">
-          @for (schedule of train.schedules; track schedule.id) {
+          @for (schedule of schedules(); track schedule.id) {
             <article class="schedule-card">
               <div class="schedule-time">
                 <span>DEPARTURE</span>
-                <strong>{{ schedule.departureTime | date:'HH:mm' }}</strong>
-                <small>{{ schedule.departureTime | date:'mediumDate' }}</small>
+                <strong>{{ schedule.departureTime.slice(0, 5) }}</strong>
               </div>
 
               <div class="route-visual">

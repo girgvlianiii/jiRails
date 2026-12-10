@@ -517,7 +517,7 @@
   }
 }
 
-// Empty states
+// Loading, empty and error states
 
 .empty-state {
   display: flex;
@@ -541,10 +541,15 @@
   }
 
   p {
+    max-width: 420px;
     margin-top: 9px;
     color: #91b9aa;
     font-size: 12px;
     line-height: 1.7;
+  }
+
+  .primary-button {
+    margin-top: 20px;
   }
 }
 
@@ -669,7 +674,7 @@
   border-radius: var(--radius-md);
 }
 
-// Keyframes
+// Animations
 
 @keyframes heroReveal {
   from {
@@ -706,16 +711,12 @@
 }
 
 @keyframes shimmer {
-  0% {
+  0%, 100% {
     opacity: 0.45;
   }
 
   50% {
     opacity: 0.9;
-  }
-
-  100% {
-    opacity: 0.45;
   }
 }
 

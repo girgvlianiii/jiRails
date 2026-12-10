@@ -1,6 +1,5 @@
 
 <main class="details-page">
-
   @if (isLoading()) {
     <section class="loading-state">
       <div class="skeleton-hero"></div>
@@ -33,7 +32,6 @@
       </div>
     </section>
   } @else if (train(); as train) {
-
     <button class="back-button" (click)="goBack()">
       <i class="fa-solid fa-arrow-left"></i>
       Back to all trains
@@ -55,9 +53,8 @@
         <h1>{{ train.name }}</h1>
 
         <p>
-          Train number {{ train.number }}.
-          Explore its available coaches, seating capacity
-          and scheduled journeys.
+          Train number {{ train.number }}. Explore its available coaches,
+          seating capacity and scheduled journeys.
         </p>
 
         <div class="hero-badges">
@@ -207,7 +204,7 @@
         <div>
           <span class="section-label">JOURNEY INFORMATION</span>
           <h2>Train schedules</h2>
-          <p>Explore the available routes for this train.</p>
+          <p>Select a journey to start your booking.</p>
         </div>
 
         @if (!isSchedulesLoading() && !schedulesError()) {
@@ -237,25 +234,22 @@
       } @else if (schedules().length) {
         <div class="schedules-list">
           @for (schedule of schedules(); track schedule.id) {
-            <article class="schedule-card">
-              <div class="schedule-time">
-                <span>DEPARTURE</span>
-                <strong>{{ schedule.departureTime.slice(0, 5) }}</strong>
-              </div>
-
-              <div class="route-visual">
-                <span class="route-dot"></span>
-                <span class="route-line"></span>
-                <i class="fa-solid fa-train"></i>
-                <span class="route-line"></span>
-                <span class="route-dot destination-dot"></span>
-              </div>
-
+            <a
+              class="schedule-card"
+              [routerLink]="['/book']"
+              [queryParams]="{
+                scheduleId: schedule.id,
+                trainId: train.id
+              }"
+              [attr.aria-label]="'Book journey from ' + schedule.origin + ' to ' + schedule.destination"
+            >
               <div class="route-cities">
                 <div>
                   <span>FROM</span>
                   <strong>{{ schedule.origin }}</strong>
                 </div>
+
+                <i class="fa-solid fa-arrow-right route-direction"></i>
 
                 <div>
                   <span>TO</span>
@@ -263,11 +257,15 @@
                 </div>
               </div>
 
-              <div class="schedule-number">
-                <span>SCHEDULE</span>
-                <strong>#{{ schedule.id }}</strong>
+              <div class="schedule-time">
+                <span>DEPARTURE</span>
+                <strong>{{ schedule.departureTime.slice(0, 5) }}</strong>
               </div>
-            </article>
+
+              <span class="schedule-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+              </span>
+            </a>
           }
         </div>
       } @else {
@@ -278,7 +276,6 @@
         </div>
       }
     </section>
-
   } @else {
     <section class="state-container">
       <div class="state-icon">
@@ -294,5 +291,4 @@
       </button>
     </section>
   }
-
 </main>

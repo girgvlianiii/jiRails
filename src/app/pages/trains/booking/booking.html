@@ -1,0 +1,543 @@
+
+<main class="booking-page">
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <section class="loading-state">
+      <div class="skeleton skeleton-header"></div>
+      <div class="skeleton skeleton-progress"></div>
+      <div class="skeleton skeleton-content"></div>
+    </section>
+  }
+
+  <!-- Error State -->
+  @else if (errorMessage() && !schedule()) {
+    <section class="booking-error">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <h2>Something went wrong</h2>
+      <p>{{ errorMessage() }}</p>
+      <a routerLink="/trains" class="btn-primary">
+        Back to trains
+      </a>
+    </section>
+  }
+
+  @else if (schedule()) {
+
+    <!-- Page Header -->
+    <header class="booking-header">
+      <div class="header-content">
+        <span class="eyebrow">
+          <i class="fa-solid fa-ticket"></i>
+          YOUR JOURNEY STARTS HERE
+        </span>
+
+        <h1>Book your <span>journey.</span></h1>
+
+        <p>
+          Complete the steps below to reserve your seats.
+        </p>
+      </div>
+
+      <a routerLink="/trains" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to trains
+      </a>
+    </header>
+
+    <!-- Journey Overview -->
+    <section class="journey-card">
+      <div class="journey-heading">
+        <div>
+          <span class="section-label">YOUR JOURNEY</span>
+          <h2>{{ schedule()!.trainName }}</h2>
+        </div>
+
+        <span class="train-number">
+          No. {{ schedule()!.trainNumber }}
+        </span>
+      </div>
+
+      <div class="journey-route">
+        <div class="station">
+          <span>FROM</span>
+          <strong>{{ schedule()!.origin }}</strong>
+        </div>
+
+        <div class="journey-line">
+          <span class="line-dot"></span>
+          <span class="line-track"></span>
+          <i class="fa-solid fa-train"></i>
+          <span class="line-track"></span>
+          <span class="line-dot"></span>
+        </div>
+
+        <div class="station destination">
+          <span>TO</span>
+          <strong>{{ schedule()!.destination }}</strong>
+        </div>
+      </div>
+
+      <div class="journey-footer">
+        <span>
+          <i class="fa-regular fa-clock"></i>
+          Departure:
+          <strong>{{ schedule()!.departureTime.slice(0, 5) }}</strong>
+        </span>
+      </div>
+    </section>
+
+    <!-- Booking Progress -->
+    <section class="booking-progress">
+      <div class="progress-line">
+        <div
+          class="progress-fill"
+          [style.width.%]="((currentStep() - 1) / 3) * 100"
+        ></div>
+      </div>
+
+      <div class="steps">
+        <div
+          class="step"
+          [class.active]="currentStep() === 1"
+          [class.completed]="currentStep() > 1"
+        >
+          <span class="step-number">
+            @if (currentStep() > 1) {
+              <i class="fa-solid fa-check"></i>
+            } @else {
+              01
+            }
+          </span>
+          <span class="step-name">Coach</span>
+        </div>
+
+        <div
+          class="step"
+          [class.active]="currentStep() === 2"
+          [class.completed]="currentStep() > 2"
+        >
+          <span class="step-number">
+            @if (currentStep() > 2) {
+              <i class="fa-solid fa-check"></i>
+            } @else {
+              02
+            }
+          </span>
+          <span class="step-name">Date</span>
+        </div>
+
+        <div
+          class="step"
+          [class.active]="currentStep() === 3"
+          [class.completed]="currentStep() > 3"
+        >
+          <span class="step-number">
+            @if (currentStep() > 3) {
+              <i class="fa-solid fa-check"></i>
+            } @else {
+              03
+            }
+          </span>
+          <span class="step-name">Seats</span>
+        </div>
+
+        <div
+          class="step"
+          [class.active]="currentStep() === 4"
+        >
+          <span class="step-number">04</span>
+          <span class="step-name">Review</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+      <div class="error-message">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- Step Content -->
+    <section class="booking-content">
+
+      <!-- STEP 1: COACH SELECTION -->
+      @if (currentStep() === 1) {
+        <div class="step-content">
+          <div class="step-heading">
+            <span class="step-eyebrow">STEP 01 / 04</span>
+            <h2>Choose your coach.</h2>
+            <p>
+              Select the coach you'd like to travel in.
+            </p>
+          </div>
+
+          @if (coaches().length > 0) {
+            <div class="coach-grid">
+              @for (coach of coaches(); track coach.id) {
+                <button
+                  type="button"
+                  class="coach-card"
+                  [class.selected]="selectedCoach()?.id === coach.id"
+                  (click)="selectCoach(coach)"
+                >
+                  <div class="coach-card-top">
+                    <span class="coach-icon">
+                      <i class="fa-solid fa-train-subway"></i>
+                    </span>
+
+                    @if (selectedCoach()?.id === coach.id) {
+                      <span class="selected-indicator">
+                        <i class="fa-solid fa-check"></i>
+                      </span>
+                    }
+                  </div>
+
+                  <div class="coach-info">
+                    <span class="coach-label">COACH {{ coach.number }}</span>
+                    <h3>{{ coach.class }}</h3>
+                  </div>
+
+                  <div class="coach-details">
+                    <span>
+                      <i class="fa-solid fa-chair"></i>
+                      {{ coach.seatCount }} seats
+                    </span>
+
+                    <strong>
+                      {{ coach.price }} GEL
+                      <small>/ person</small>
+                    </strong>
+                  </div>
+                </button>
+              }
+            </div>
+          } @else {
+            <div class="empty-state">
+              <i class="fa-solid fa-train"></i>
+              <h3>No coaches available</h3>
+              <p>There are currently no coaches for this train.</p>
+            </div>
+          }
+
+          <div class="step-actions">
+            <button
+              type="button"
+              class="btn-primary"
+              [disabled]="!selectedCoach()"
+              (click)="nextStep()"
+            >
+              Continue
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- STEP 2: DATE SELECTION -->
+      @if (currentStep() === 2) {
+        <div class="step-content">
+          <div class="step-heading">
+            <span class="step-eyebrow">STEP 02 / 04</span>
+            <h2>When are you travelling?</h2>
+            <p>
+              Choose your preferred travel date.
+            </p>
+          </div>
+
+          <div class="date-selection">
+            <div class="date-icon">
+              <i class="fa-regular fa-calendar-days"></i>
+            </div>
+
+            <label for="travel-date">Travel date</label>
+
+            <input
+              id="travel-date"
+              type="date"
+              [value]="travelDate() ?? ''"
+              (change)="selectTravelDate($any($event.target).value)"
+            />
+
+            <span class="date-hint">
+              Your selected date will be used to check seat availability.
+            </span>
+          </div>
+
+          @if (selectedCoach()) {
+            <div class="selection-summary">
+              <span>SELECTED COACH</span>
+              <strong>
+                Coach {{ selectedCoach()!.number }} ·
+                {{ selectedCoach()!.class }}
+              </strong>
+            </div>
+          }
+
+          <div class="step-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              (click)="previousStep()"
+            >
+              <i class="fa-solid fa-arrow-left"></i>
+              Back
+            </button>
+
+            <button
+              type="button"
+              class="btn-primary"
+              [disabled]="!travelDate() || isLoadingSeats()"
+              (click)="nextStep()"
+            >
+              @if (isLoadingSeats()) {
+                Checking seats...
+                <i class="fa-solid fa-spinner fa-spin"></i>
+              } @else {
+                Find available seats
+                <i class="fa-solid fa-arrow-right"></i>
+              }
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- STEP 3: SEAT SELECTION -->
+      @if (currentStep() === 3) {
+        <div class="step-content">
+          <div class="step-heading">
+            <span class="step-eyebrow">STEP 03 / 04</span>
+            <h2>Pick your seats.</h2>
+            <p>
+              Select as many available seats as you need.
+            </p>
+          </div>
+
+          <div class="seat-legend">
+            <span>
+              <i class="legend-seat available"></i>
+              Available
+            </span>
+
+            <span>
+              <i class="legend-seat selected"></i>
+              Selected
+            </span>
+
+            <span>
+              <i class="legend-seat unavailable"></i>
+              Unavailable
+            </span>
+          </div>
+
+          @if (isLoadingSeats()) {
+            <div class="empty-state">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <h3>Checking availability</h3>
+              <p>Please wait while we load the seats.</p>
+            </div>
+          } @else if (availableSeats().length > 0) {
+
+            <div class="seat-selection">
+              <div class="seat-map-header">
+                <i class="fa-solid fa-train-subway"></i>
+                <span>COACH {{ selectedCoach()?.number }}</span>
+              </div>
+
+              <div class="seat-grid">
+                @for (seat of availableSeats(); track seat.id) {
+                  <button
+                    type="button"
+                    class="seat"
+                    [class.available]="seat.isAvailable"
+                    [class.unavailable]="!seat.isAvailable"
+                    [class.selected]="isSeatSelected(seat.id)"
+                    [disabled]="!seat.isAvailable"
+                    [attr.aria-label]="'Seat ' + seat.number"
+                    [attr.aria-pressed]="isSeatSelected(seat.id)"
+                    (click)="toggleSeat(seat)"
+                  >
+                    {{ seat.number }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="seat-selection-summary">
+              <div>
+                <span>SELECTED SEATS</span>
+                <strong>
+                  {{ selectedSeatCount() }}
+                </strong>
+              </div>
+
+              <div>
+                <span>SUBTOTAL</span>
+                <strong>{{ totalPrice() }} GEL</strong>
+              </div>
+            </div>
+
+          } @else {
+            <div class="empty-state">
+              <i class="fa-solid fa-chair"></i>
+              <h3>No seats found</h3>
+              <p>There are no seats available for this selection.</p>
+            </div>
+          }
+
+          <div class="step-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              (click)="previousStep()"
+            >
+              <i class="fa-solid fa-arrow-left"></i>
+              Back
+            </button>
+
+            <button
+              type="button"
+              class="btn-primary"
+              [disabled]="selectedSeatCount() === 0"
+              (click)="nextStep()"
+            >
+              Review booking
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- STEP 4: REVIEW AND CONFIRM -->
+      @if (currentStep() === 4) {
+        <div class="step-content">
+          <div class="step-heading">
+            <span class="step-eyebrow">STEP 04 / 04</span>
+            <h2>Almost there.</h2>
+            <p>
+              Review your booking details before confirming.
+            </p>
+          </div>
+
+          <div class="review-card">
+            <div class="review-section">
+              <div class="review-section-heading">
+                <i class="fa-solid fa-route"></i>
+                <h3>Journey details</h3>
+              </div>
+
+              <div class="review-row">
+                <span>Train</span>
+                <strong>{{ schedule()!.trainName }}</strong>
+              </div>
+
+              <div class="review-row">
+                <span>Train number</span>
+                <strong>{{ schedule()!.trainNumber }}</strong>
+              </div>
+
+              <div class="review-row">
+                <span>Route</span>
+                <strong>
+                  {{ schedule()!.origin }} →
+                  {{ schedule()!.destination }}
+                </strong>
+              </div>
+
+              <div class="review-row">
+                <span>Departure</span>
+                <strong>
+                  {{ schedule()!.departureTime.slice(0, 5) }}
+                </strong>
+              </div>
+
+              <div class="review-row">
+                <span>Travel date</span>
+                <strong>{{ travelDate() }}</strong>
+              </div>
+            </div>
+
+            <div class="review-divider"></div>
+
+            <div class="review-section">
+              <div class="review-section-heading">
+                <i class="fa-solid fa-train-subway"></i>
+                <h3>Coach and seats</h3>
+              </div>
+
+              <div class="review-row">
+                <span>Coach</span>
+                <strong>
+                  {{ selectedCoach()!.number }} ·
+                  {{ selectedCoach()!.class }}
+                </strong>
+              </div>
+
+              <div class="review-row">
+                <span>Selected seats</span>
+                <strong>{{ selectedSeatCount() }}</strong>
+              </div>
+
+              <div class="review-seats">
+                @for (seat of selectedSeats(); track seat.id) {
+                  <span>{{ seat.number }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="review-divider"></div>
+
+            <div class="review-total">
+              <span>Total price</span>
+              <strong>{{ totalPrice() }} GEL</strong>
+            </div>
+          </div>
+
+          @if (successMessage()) {
+            <div class="success-message">
+              <i class="fa-solid fa-circle-check"></i>
+
+              <div>
+                <h3>Booking successful!</h3>
+                <p>{{ successMessage() }}</p>
+                <span>Booking ID: #{{ bookingId() }}</span>
+              </div>
+            </div>
+          }
+
+          <div class="step-actions">
+            @if (!successMessage()) {
+              <button
+                type="button"
+                class="btn-secondary"
+                [disabled]="isSubmitting()"
+                (click)="previousStep()"
+              >
+                <i class="fa-solid fa-arrow-left"></i>
+                Back
+              </button>
+
+              <button
+                type="button"
+                class="btn-primary"
+                [disabled]="isSubmitting()"
+                (click)="submitBooking()"
+              >
+                @if (isSubmitting()) {
+                  Confirming...
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                } @else {
+                  Confirm booking
+                  <i class="fa-solid fa-check"></i>
+                }
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+    </section>
+  }
+</main>

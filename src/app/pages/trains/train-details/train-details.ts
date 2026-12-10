@@ -1,6 +1,6 @@
 
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 import { TrainDetails as TrainDetailsModel } from '../../../core/services/models/train-models';
@@ -12,7 +12,7 @@ import { CoachesService } from '../../../core/services/coaches-service';
 import { SchedulesService } from '../../../core/services/schedules-service';
 @Component({
   selector: 'app-train-details',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './train-details.html',
   styleUrl: './train-details.scss',
 })

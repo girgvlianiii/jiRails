@@ -41,6 +41,10 @@ export const routes: Routes = [
       import('./pages/trains/train-details/train-details').then((p) => p.TrainDetails),
   },
   {
+    path: 'book',
+    loadComponent: () => import('./pages/trains/booking/booking').then((p) => p.Booking),
+  },
+  {
     path: 'profile',
     canActivate: [authGuard],
     loadComponent: () => import('./pages/profile/profile').then((p) => p.Profile),

@@ -1,5 +1,5 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { forkJoin } from 'rxjs';
 
@@ -31,6 +31,7 @@ export class Booking implements OnInit {
   private schedulesService = inject(SchedulesService);
   private seatsService = inject(SeatsService);
   private bookingsService = inject(BookingsService);
+  private router = inject(Router)
 
   // Route information
   scheduleId = signal<number | null>(null);
@@ -244,6 +245,7 @@ export class Booking implements OnInit {
         this.bookingId.set(response.data);
         this.successMessage.set('Your booking was created successfully!');
         this.isSubmitting.set(false);
+        this.router.navigate(['/profile'])
       },
       error: () => {
         this.errorMessage.set('Booking failed. Please check seat availability and try again.');

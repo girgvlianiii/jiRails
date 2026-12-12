@@ -4,282 +4,209 @@
 
   <div class="hero__content">
     <div class="hero__eyebrow">
-      <span class="hero__eyebrow-line"></span>
-      YOUR JOURNEY STARTS HERE
-      <span class="hero__eyebrow-line"></span>
+      <span></span>
+      THE JOURNEY IS YOURS
     </div>
 
-    <h1 class="hero__title">GO <span>BEYOND.</span></h1>
+    <h1 class="hero__title">
+      BEYOND<br />
+      <span>THE TRACK.</span>
+    </h1>
 
     <p class="hero__description">
-      Discover destinations. Explore new routes.
+      Discover Georgia from a different perspective.
       <br />
-      Experience the journey.
+      Every destination has a story. Every journey begins somewhere.
     </p>
 
-    <!-- Search panel -->
-    <div class="hero__search">
-      <div class="hero__field">
-        <i class="fa-solid fa-location-dot"></i>
-        <div class="hero__field-content">
-          <label for="departure">FROM</label>
-          <input id="departure" type="text" placeholder="Departure station" />
-        </div>
-      </div>
-
-      <button class="hero__swap" type="button" aria-label="Swap stations">
-        <i class="fa-solid fa-arrow-right-arrow-left"></i>
-      </button>
-
-      <div class="hero__field">
-        <i class="fa-solid fa-location-dot"></i>
-        <div class="hero__field-content">
-          <label for="destination">TO</label>
-          <input id="destination" type="text" placeholder="Arrival station" />
-        </div>
-      </div>
-
-      <div class="hero__field">
-        <i class="fa-regular fa-calendar"></i>
-        <div class="hero__field-content">
-          <label for="travel-date">WHEN</label>
-          <input id="travel-date" type="date" />
-        </div>
-      </div>
-
-      <div class="hero__field">
-        <i class="fa-solid fa-user-group"></i>
-        <div class="hero__field-content">
-          <label for="passengers">PASSENGERS</label>
-          <select id="passengers">
-            <option value="1">1 passenger</option>
-            <option value="2">2 passengers</option>
-            <option value="3">3 passengers</option>
-            <option value="4">4 passengers</option>
-            <option value="5">5 passengers</option>
-          </select>
-        </div>
-      </div>
-
-      <button class="hero__search-button" type="button">
-        <i class="fa-solid fa-magnifying-glass"></i>
-      </button>
-    </div>
+    <a routerLink="/trains" class="hero__button">
+      Discover your journey
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
 
     <div class="hero__bottom">
-      <span>EXPLORE WITHOUT LIMITS</span>
-      <span class="hero__scroll">
-        SCROLL TO DISCOVER
+      <span>MADE FOR THE JOURNEY</span>
+
+      <div class="hero__scroll">
+        SCROLL TO EXPLORE
         <i class="fa-solid fa-arrow-down"></i>
-      </span>
-    </div>
-  </div>
-</section>
-
-<section class="routes">
-  <div class="routes__container">
-    <!-- Section heading -->
-    <div class="routes__header">
-      <div class="routes__heading">
-        <span class="routes__eyebrow">
-          <span></span>
-          DISCOVER YOUR NEXT DESTINATION
-        </span>
-
-        <h2>Popular <span>routes.</span></h2>
-
-        <p>
-          Find your next escape. Explore beautiful destinations and enjoy the journey along the way.
-        </p>
       </div>
 
-      <a routerLink="/trains" class="routes__all" style="cursor: pointer">
-        Explore all routes
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-      </a>
+      <span>GEORGIA · 2026</span>
+    </div>
+  </div>
+
+  <div class="hero__side-text">JIRAILS — DISCOVER MORE</div>
+</section>
+
+<section class="destinations">
+  <div class="destinations__container">
+    <div class="destinations__header">
+      <div>
+        <span class="section-eyebrow">
+          <span></span>
+          PLACES WORTH THE JOURNEY
+        </span>
+
+        <h2>
+          A country<br />
+          <span>to discover.</span>
+        </h2>
+      </div>
+
+      <p>
+        From the Black Sea coastline to the mountains of western Georgia, discover the places that
+        make every journey memorable.
+      </p>
     </div>
 
-    <!-- Route cards -->
-    <div class="routes__grid">
+    <div class="destinations__list">
       <!-- Batumi -->
-      <article class="route-card route-card--batumi" style="cursor: pointer;">
-        <div class="route-card__image"></div>
-        <div class="route-card__overlay"></div>
-
-        <div class="route-card__top">
-          <span class="route-card__tag">
-            <i class="fa-solid fa-star"></i>
-            POPULAR DESTINATION
-          </span>
-
-          <span class="route-card__number">01</span>
+      <article class="destination destination--batumi">
+        <div class="destination__image">
+          <img src="/images/batumi.jpeg" alt="Batumi coastline and city skyline" />
+          <span class="destination__number">01</span>
         </div>
 
-        <div class="route-card__content">
-          <span class="route-card__country">GEORGIA</span>
-          <h3>Batumi</h3>
+        <div class="destination__content">
+          <span class="destination__location">ADJARA · GEORGIA</span>
 
-          <div class="route-card__journey">
-            <span>Tbilisi</span>
-            <i class="fa-solid fa-arrow-right"></i>
-            <span>Batumi</span>
+          <h3>Batumi<span>.</span></h3>
+
+          <p>
+            Where the mountains meet the Black Sea. A coastal city filled with energy, architecture
+            and unforgettable sunsets.
+          </p>
+
+          <div class="destination__footer">
+            <span>THE COASTAL ESCAPE</span>
+            <span>01 / 03</span>
           </div>
-
-          <a routerLink="/trains" class="route-card__link">
-            Explore journey
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
         </div>
       </article>
 
       <!-- Zugdidi -->
-      <article class="route-card route-card--zugdidi" style="cursor: pointer;">
-        <div class="route-card__image"></div>
-        <div class="route-card__overlay"></div>
-
-        <div class="route-card__top">
-          <span class="route-card__tag">
-            <i class="fa-solid fa-mountain-sun"></i>
-            SCENIC JOURNEY
-          </span>
-
-          <span class="route-card__number">02</span>
+      <article class="destination destination--reverse">
+        <div class="destination__image">
+          <img src="/images/zugdidi.jpeg" alt="Green landscapes surrounding Zugdidi" />
+          <span class="destination__number">02</span>
         </div>
 
-        <div class="route-card__content">
-          <span class="route-card__country">GEORGIA</span>
-          <h3>Zugdidi</h3>
+        <div class="destination__content">
+          <span class="destination__location">SAMEGRELO · GEORGIA</span>
 
-          <div class="route-card__journey">
-            <span>Tbilisi</span>
-            <i class="fa-solid fa-arrow-right"></i>
-            <span>Zugdidi</span>
+          <h3>Zugdidi<span>.</span></h3>
+
+          <p>
+            A gateway to the extraordinary landscapes of western Georgia. Experience the region's
+            rich heritage and natural beauty.
+          </p>
+
+          <div class="destination__footer">
+            <span>THE WESTERN ROUTE</span>
+            <span>02 / 03</span>
           </div>
-
-          <a routerLink="/trains" class="route-card__link">
-            Explore journey
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
         </div>
       </article>
 
-      <!-- Poti -->
-      <article class="route-card route-card--poti" style="cursor: pointer;">
-        <div class="route-card__image"></div>
-        <div class="route-card__overlay"></div>
-
-        <div class="route-card__top">
-          <span class="route-card__tag">
-            <i class="fa-solid fa-water"></i>
-            COASTAL ESCAPE
-          </span>
-
-          <span class="route-card__number">03</span>
+      <!-- Tbilisi -->
+      <article class="destination">
+        <div class="destination__image">
+          <img src="/images/tbilisi.jpg" alt="Tbilisi Old Town and Narikala Fortress" />
+          <span class="destination__number">03</span>
         </div>
 
-        <div class="route-card__content">
-          <span class="route-card__country">GEORGIA</span>
-          <h3>Poti</h3>
+        <div class="destination__content">
+          <span class="destination__location">KARTLI · GEORGIA</span>
 
-          <div class="route-card__journey">
-            <span>Tbilisi</span>
-            <i class="fa-solid fa-arrow-right"></i>
-            <span>Poti</span>
+          <h3>Tbilisi<span>.</span></h3>
+
+          <p>
+            A city where history meets modern life. Explore charming old streets, iconic
+            architecture, and the vibrant spirit of Georgia's capital.
+          </p>
+
+          <div class="destination__footer">
+            <span>THE CAPITAL</span>
+            <span>03 / 04</span>
           </div>
-
-          <a routerLink="/trains" class="route-card__link">
-            Explore journey
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="features">
-  <div class="features__container">
-    <div class="features__header">
-      <span class="features__eyebrow">
+<section class="experience">
+  <div class="experience__background"></div>
+  <div class="experience__overlay"></div>
+
+  <div class="experience__container">
+    <div class="experience__heading">
+      <span class="section-eyebrow">
         <span></span>
         THE JIRAILS EXPERIENCE
       </span>
 
       <h2>
-        Travel smarter.<br />
-        <span>Go further.</span>
+        More than<br />
+        <span>getting there.</span>
       </h2>
 
       <p>
-        Everything you need for a smoother journey, from discovering routes to managing your
-        bookings.
+        A better way to discover, plan and experience your next journey. Everything you need,
+        brought together in one place.
       </p>
     </div>
 
-    <div class="features__grid">
-      <!-- Feature 1 -->
-      <article class="feature-card">
-        <div class="feature-card__top">
-          <span class="feature-card__number">01 / 03</span>
-          <div class="feature-card__icon">
-            <i class="fa-solid fa-ticket"></i>
-          </div>
-        </div>
+    <div class="experience__features">
+      <article class="experience-item">
+        <span class="experience-item__number">01</span>
 
-        <div class="feature-card__content">
-          <h3>Effortless booking.</h3>
-          <p>
-            Find your journey and reserve your tickets through a simple, straightforward experience.
-          </p>
-        </div>
-
-        <div class="feature-card__decoration feature-card__decoration--ticket">
+        <div class="experience-item__icon">
           <i class="fa-solid fa-ticket"></i>
         </div>
-      </article>
 
-      <!-- Feature 2 -->
-      <article class="feature-card feature-card--featured">
-        <div class="feature-card__top">
-          <span class="feature-card__number">02 / 03</span>
-          <div class="feature-card__icon">
-            <i class="fa-solid fa-compass"></i>
-          </div>
-        </div>
-
-        <div class="feature-card__content">
-          <h3>Discover more.</h3>
-          <p>Explore destinations, compare schedules, and find the route that takes you further.</p>
-        </div>
-
-        <div class="feature-card__decoration feature-card__decoration--compass">
-          <i class="fa-solid fa-compass"></i>
+        <div class="experience-item__content">
+          <h3>Simple booking.</h3>
+          <p>
+            Find your train, choose your seat and book your journey through a straightforward
+            experience.
+          </p>
         </div>
       </article>
 
-      <!-- Feature 3 -->
-      <article class="feature-card">
-        <div class="feature-card__top">
-          <span class="feature-card__number">03 / 03</span>
-          <div class="feature-card__icon">
-            <i class="fa-solid fa-calendar-check"></i>
-          </div>
+      <article class="experience-item">
+        <span class="experience-item__number">02</span>
+
+        <div class="experience-item__icon">
+          <i class="fa-solid fa-route"></i>
         </div>
 
-        <div class="feature-card__content">
-          <h3>Stay organized.</h3>
-          <p>Keep your bookings together and manage your upcoming journeys in one place.</p>
+        <div class="experience-item__content">
+          <h3>Explore freely.</h3>
+          <p>
+            Discover destinations, explore available routes and find the journey that suits you.
+          </p>
         </div>
+      </article>
 
-        <div class="feature-card__decoration feature-card__decoration--calendar">
+      <article class="experience-item">
+        <span class="experience-item__number">03</span>
+
+        <div class="experience-item__icon">
           <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <div class="experience-item__content">
+          <h3>Stay in control.</h3>
+          <p>Keep your journeys organized and access your bookings whenever you need them.</p>
         </div>
       </article>
     </div>
 
-    <div class="features__bottom">
-      <span>DESIGNED AROUND YOUR JOURNEY</span>
-      <span>01 — DISCOVER &nbsp; / &nbsp; 02 — BOOK &nbsp; / &nbsp; 03 — TRAVEL</span>
+    <div class="experience__bottom">
+      <span>YOUR JOURNEY, SIMPLIFIED.</span>
+      <span>DISCOVER · BOOK · TRAVEL</span>
     </div>
   </div>
 </section>
@@ -288,17 +215,17 @@
   <div class="final-cta__glow"></div>
 
   <div class="final-cta__content">
-    <span class="final-cta__eyebrow"> YOUR NEXT JOURNEY STARTS HERE </span>
+    <span class="final-cta__eyebrow"> THE NEXT STOP IS YOURS </span>
 
     <h2>
-      THE WORLD<br />
-      IS YOUR <span>TRACK.</span>
+      LET THE<br />
+      <span>JOURNEY BEGIN.</span>
     </h2>
 
-    <p>New places. New memories. One journey at a time. Find your next destination with jiRails.</p>
+    <p>New destinations are waiting. Find your next journey with jiRails.</p>
 
-    <a routerLink="/trains" class="final-cta__button" style="cursor: pointer;">
-      Explore destinations
+    <a routerLink="/trains" class="final-cta__button">
+      Explore trains
       <i class="fa-solid fa-arrow-right"></i>
     </a>
   </div>
